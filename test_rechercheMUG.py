@@ -9,6 +9,7 @@ from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.common.desired_capabilities import DesiredCapabilities
+from selenium.webdriver.support import expected_conditions as EC
 
 class TestTiti():
   def setup_method(self, method):
@@ -24,5 +25,7 @@ class TestTiti():
     self.driver.find_element(By.NAME, "s").click()
     self.driver.find_element(By.NAME, "s").send_keys("MUG")
     self.driver.find_element(By.NAME, "s").send_keys(Keys.ENTER)
+    self.wait =WebDriverWait(self.driver,10)
+    self.wait.until(EC.title_contains("Rechercher"))
     assert self.driver.find_element(By.CSS_SELECTOR, ".col-lg-5 > p").text == "Il y a 5 produits."
   
