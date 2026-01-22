@@ -18,14 +18,27 @@ class TestTiti():
   
   def teardown_method(self, method):
     self.driver.quit()
-  
-  def test_rechercheMUG(self):
+
+  def aller_sur_prestashop(self):
     self.driver.get("http://www.qualifiez.fr/monPrestashop2/prestashop/index.php")
     self.driver.set_window_size(1278, 750)
+    
+  def faire_une_recherche(self,item):
     self.driver.find_element(By.NAME, "s").click()
-    self.driver.find_element(By.NAME, "s").send_keys("MUG")
+    self.driver.find_element(By.NAME, "s").send_keys(item)
     self.driver.find_element(By.NAME, "s").send_keys(Keys.ENTER)
     self.wait =WebDriverWait(self.driver,10)
     self.wait.until(EC.title_contains("Rechercher"))
-    assert self.driver.find_element(By.CSS_SELECTOR, ".col-lg-5 > p").text == "Il y a 5 produits."
+  def recuperer_resultat(self):
+    return self.driver.find_element(By.CSS_SELECTOR, ".col-lg-5 > p").text
+  
+  def test_rechercheMUG(self):
+    self.aller_sur_prestashop()
+    self.faire_une_recherche("MUG")
+    assert self.recuperer_resultat() == "Il y a 5 produits."
+
+  def test_rechercheTShirt(self):
+    self.aller_sur_prestashop()
+    self.faire_une_recherche("T-Shirt")
+    assert self.recuperer_resultat() == "Il y a 1 produit."
   
